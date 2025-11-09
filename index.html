@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>100 Soal Pilihan Ganda Pramuka Level 2 - Slideshow Otomatis</title>
+  <style>
+    :root{
+      --brand:#8a2be2; /* ungu sesuai permintaan */
+      --bg:#f4f4f9;
+      --fg:#333;
+      --card:#fff;
+      --muted:#999;
+      --border:#e3e3ec;
+    }
+    *{box-sizing:border-box}
+    body{font-family: Arial, system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Ubuntu, 'Noto Sans', sans-serif; background:var(--bg); color:var(--fg); margin:0}
+    header{
+      position:sticky; top:0; z-index:50; backdrop-filter:saturate(180%) blur(6px);
+      background:linear-gradient(0deg,rgba(244,244,249,.75),rgba(244,244,249,.95));
+      border-bottom:1px solid var(--border);
+    }
+    .toolbar{display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; padding:.75rem 1rem}
+    .toolbar h1{font-size:1rem; margin:0; color:var(--brand); font-weight:700}
+    .spacer{flex:1}
+    button, select, input[type="number"]{
+      appearance:none; border:1px solid var(--border); background:#fff; color:#222; border-radius:10px; padding:.5rem .75rem; font-size:.9rem; line-height:1; box-shadow:0 1px 2px rgba(0,0,0,.04);
+    }
+    button{cursor:pointer}
+    button.primary{background:var(--brand); color:#fff; border-color:transparent}
+    button.ghost{background:transparent}
+    button:disabled{opacity:.5; cursor:not-allowed}
+    label{font-size:.8rem; color:#555}
+
+    .progress-wrap{padding:.25rem 1rem 1rem}
+    .progress-bar{height:8px; width:100%; background:#eaeaf3; border-radius:999px; overflow:hidden}
+    .progress{height:100%; width:0%; background:var(--brand); transition:width .25s linear}
+    .timers{display:flex; justify-content:space-between; font-size:.8rem; color:#555; margin-top:.35rem}
+
+    main{padding:20px}
+    .slide{background:var(--card); border:1px solid #ddd; border-radius:12px; padding:28px; box-shadow:0 6px 16px rgba(0,0,0,.06); margin:0 auto 20px; max-width:1100px; display:none}
+    .slide.active{display:block}
+    h2{color:var(--brand); border-bottom:2px solid var(--brand); padding-bottom:10px; margin-top:0}
+    .grid-container{display:grid; grid-template-columns:1fr 1fr; gap:30px}
+    .question{margin-bottom:22px; padding-right:12px}
+    .question strong{color:#444}
+    .options{list-style-type: upper-alpha; padding-left: 20px;}
+    .options li{margin-bottom:6px}
+    .slide-footer{text-align:right; color:var(--muted); font-size:.9em; margin-top:10px}
+
+    footer{position:sticky; bottom:0; z-index:40; background:linear-gradient(180deg,rgba(244,244,249,.85),rgba(244,244,249,.98)); border-top:1px solid var(--border)}
+    .foot{display:flex; align-items:center; justify-content:center; gap:.75rem; padding:.6rem 1rem; font-size:.9rem; color:#666}
+
+    /* responsif */
+    @media (max-width:900px){
+      .grid-container{grid-template-columns:1fr}
+      .toolbar{gap:.4rem}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="toolbar" role="region" aria-label="Kontrol slideshow">
+      <h1>100 Soal Pramuka (Level Sulit)</h1>
+      <div class="spacer"></div>
+      <button id="prevBtn" title="Sebelumnya">⟨ Sebelumnya</button>
+      <button id="playPauseBtn" class="primary" title="Jeda / Putar">⏸ Jeda</button>
+      <button id="nextBtn" title="Selanjutnya">Selanjutnya ⟩</button>
+      <label for="slideSelect">Slide:</label>
+      <select id="slideSelect" title="Lompat ke slide"></select>
+      <label for="durationInput">Durasi/slide (detik):</label>
+      <input id="durationInput" type="number" min="10" step="5" value="120" style="width:90px" />
+      <button id="resetTimerBtn" class="ghost" title="Ulangi hitung mundur slide ini">↻ Reset</button>
+      <label><input type="checkbox" id="loopToggle" checked /> Loop</label>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-bar" aria-hidden="true"><div id="progress" class="progress"></div></div>
+      <div class="timers"><span id="statusText">Slide 1/10</span><span id="countdown">02:00</span></div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======= KONTEN SLIDE DARI PENGGUNA (100 SOAL / 10 SLIDE) ======= -->
+
+    <h1 style="text-align: center; color: var(--brand);">100 SOAL PILIHAN GANDA PRAMUKA</h1>
+
+    <!-- SLIDE 1 -->
+<div class="slide">
+        <h2>📝 SLIDE 1 (Soal 1 - 10)</h2>
+        <div class="grid-container">
+            <div class="column">
+                <div class="question">
+                    <strong>1. Sifat kepanduan berdasarkan Resolusi konferensi kepramukaan sedunia pada tahun...</strong>
+                    <ol class="options">
+                        <li>A. 1920</li>
+                        <li>B. 1922</li>
+                        <li>C. 1924</li>
+                        <li>D. 1926</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>2. Keanggotaan bersifat sukarela dan mandiri, termasuk ke dalam Sifat...</strong>
+                    <ol class="options">
+                        <li>A. Kepramukaan</li>
+                        <li>B. Kepanduan</li>
+                        <li>C. Baden Powell</li>
+                        <li>D. Kesatuan</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>3. Nama lain dari "Ketentuan Moral" adalah...</strong>
+                    <ol class="options">
+                        <li>A. Satya</li>
+                        <li>B. Dasa</li>
+                        <li>C. Darma</li>
+                        <li>D. Tri</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>4. Siapa ayah dari Baden Powell?</strong>
+                    <ol class="options">
+                        <li>A. Prof. Domine</li>
+                        <li>B. Henrietta</li>
+                        <li>C. Henry Smith</li>
+                        <li>D. Charles Darwin</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>5. Kapan ayah Baden Powell wafat...</strong>
+                    <ol class="options">
+                        <li>A. 11 Juli 1940</li>
+                        <li>B. 11 Juli 2025</li>
+                        <li>C. 11 Juni 1960</li>
+                        <li>D. 11 Juni 1940</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="column">
+                <div class="question">
+                    <strong>6. Pada tahun berapa BP masuk ke Charterhouse School?</strong>
+                    <ol class="options">
+                        <li>A. 1860</li>
+                        <li>B. 1870</li>
+                        <li>C. 1880</li>
+                        <li>D. 1890</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>7. Selama berapa hari BP memimpin pertahanan di kota Mafeking...</strong>
+                    <ol class="options">
+                        <li>A. 217 hari (13 November 1899-18 Mei 1900)</li>
+                        <li>B. 217 hari (13 Oktober 1890-18 Mei 1900)</li>
+                        <li>C. 217 hari (13 Oktober 1899-18 Mei 1900)</li>
+                        <li>D. 217 hari (13 Oktober 1899-18 Mei 1800)</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>8. Saat di kota Mafeking BP naik pangkat menjadi...</strong>
+                    <ol class="options">
+                        <li>A. Letnan jendral</li>
+                        <li>B. Mayor jendral</li>
+                        <li>C. Pembantu letnan</li>
+                        <li>D. Komandan</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>9. Raja Dinuzulu meninggal pada tahun...</strong>
+                    <ol class="options">
+                        <li>A. 1930</li>
+                        <li>B. 1913</li>
+                        <li>C. 1910</li>
+                        <li>D. 1911</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>10. Dimana BP menghabiskan masa tua nya...</strong>
+                    <ol class="options">
+                        <li>A. London, Inggris</li>
+                        <li>B. Woolwich</li>
+                        <li>C. Nyeri, Kenya</li>
+                        <li>D. Semua jawaban salah</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">Soal diimpor dari dokumen PUPK</div>
+    </div>
+
+    <div class="slide">
+        <h2>📝 SLIDE 2 (Soal 11 - 20)</h2>
+        <div class="grid-container">
+            <div class="column">
+                <div class="question">
+                    <strong>11. Kapan "Rovering to Success" di tulis...</strong>
+                    <ol class="options">
+                        <li>A. 1918</li>
+                        <li>B. 1920</li>
+                        <li>C. 1922</li>
+                        <li>D. 1916</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>12. Taman apa yang dibuat oleh Bade Powell...</strong>
+                    <ol class="options">
+                        <li>A. Gilwell Prak</li>
+                        <li>B. Gilwell Fark</li>
+                        <li>C. Gilwel Park</li>
+                        <li>D. Gilwell Park</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>13. Pada tahun berapa Dewan Internasional dibentuk...</strong>
+                    <ol class="options">
+                        <li>A. 1920</li>
+                        <li>B. 1924</li>
+                        <li>C. 1918</li>
+                        <li>D. 1958</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>14. Kapan kantor pusat BKS di pindahkan (ke Jenewa, Swiss)...</strong>
+                    <ol class="options">
+                        <li>A. 1 Mei 1890</li>
+                        <li>B. 1 Mei 1959</li>
+                        <li>C. 1 Mel 1958</li>
+                        <li>D. 1 Mei 1958</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>15. WOSM di dirikan pada tahun...</strong>
+                    <ol class="options">
+                        <li>A. 1918</li>
+                        <li>B. 1920</li>
+                        <li>C. 1922</li>
+                        <li>D. 1924</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="column">
+                <div class="question">
+                    <strong>16. WSC bertemu setiap berapa tahun sekali...</strong>
+                    <ol class="options">
+                        <li>A. 4 tahun</li>
+                        <li>B. 3 tahun</li>
+                        <li>C. 2 tahun</li>
+                        <li>D. 1 tahun</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>17. JPO (Javaanse Padvinders Organisatie) di dirikan dimana...</strong>
+                    <ol class="options">
+                        <li>A. Jakarta</li>
+                        <li>B. Surabaya</li>
+                        <li>C. Surakarta</li>
+                        <li>D. Purworejo</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>18. Kapan pertama kali Indonesia mengikuti Jambore Dunia...</strong>
+                    <ol class="options">
+                        <li>A. 1932</li>
+                        <li>B. 1934</li>
+                        <li>C. 1937</li>
+                        <li>D. 1938</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>19. Jamnas (Jambore Nasional) yang di laksanakan di Situ Baru pada tahun...</strong>
+                    <ol class="options">
+                        <li>A. 1973</li>
+                        <li>B. 1977</li>
+                        <li>C. 1981</li>
+                        <li>D. 1970</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>20. Kiasan dasar Siaga di tandai dengan hari...</strong>
+                    <ol class="options">
+                        <li>A. Sumpah pemuda</li>
+                        <li>B. Kebangkitan Nasional</li>
+                        <li>C. Kesaktian Pancasila</li>
+                        <li>D. Proklamasi</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">Soal diimpor dari dokumen PUPK</div>
+    </div>
+
+    <div class="slide">
+        <h2>📝 SLIDE 3 (Soal 21 - 30)</h2>
+        <div class="grid-container">
+            <div class="column">
+                <div class="question">
+                    <strong>21. Membina bangsa dan negara merupakan arti dari kiasan dasar...</strong>
+                    <ol class="options">
+                        <li>A. Andalan</li>
+                        <li>B. Ambalan</li>
+                        <li>C. Pembina</li>
+                        <li>D. Pandega</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>22. Golongan apa yang hanya terdiri dari 1 tingkatan saja (Pandega)?</strong>
+                    <ol class="options">
+                        <li>A. Penegak</li>
+                        <li>B. Pandega</li>
+                        <li>C. Pembina</li>
+                        <li>D. Penggalang</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>23. Cara pelaksana pendidikan di dalam Gerakan Pramuka merupakan pengertian dari...</strong>
+                    <ol class="options">
+                        <li>A. Dewan Among</li>
+                        <li>B. Sistim Among</li>
+                        <li>C. Sustem Among</li>
+                        <li>D. Sistem Among</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>24. Lambang Gerakan Pramuka merupakan karya dari...</strong>
+                    <ol class="options">
+                        <li>A. R. Soenardjo Atmoedipoerwo</li>
+                        <li>B. R. Soenarjo Atmoedipoerwo</li>
+                        <li>C. R. Soenarjdo Atmoedipoerwo</li>
+                        <li>D. R. Soenardjo Atmodipoerwo</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>25. Pada tahun berapa BP lahir...</strong>
+                    <ol class="options">
+                        <li>A. 1856</li>
+                        <li>B. 1857</li>
+                        <li>C. 1859</li>
+                        <li>D. 1876</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="column">
+                <div class="question">
+                    <strong>26. Pada tahun berapa BP menikah (dengan Olave St. Clair Soames)...</strong>
+                    <ol class="options">
+                        <li>A. 1912</li>
+                        <li>B. 1913</li>
+                        <li>C. 1915</li>
+                        <li>D. 2025</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>27. Kapan BP mengunjungi Batavia (sekarang-Jakarta)...</strong>
+                    <ol class="options">
+                        <li>A. 3 Sesember 1934</li>
+                        <li>B. 3 Sesember 1935</li>
+                        <li>C. 3 Desember 1934</li>
+                        <li>D. 3 Desember 1935</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>28. Saka Wana Bakti artinya...</strong>
+                    <ol class="options">
+                        <li>A. bidang kependudukan</li>
+                        <li>B. bidang bela negara</li>
+                        <li>C. bidang ke udaraan</li>
+                        <li>D. bidang kehutanan</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>29. Saka Bakti Husada artinya...</strong>
+                    <ol class="options">
+                        <li>A. bidang kesehatan</li>
+                        <li>B. bidang ke udaraan</li>
+                        <li>C. bidang kepolisian</li>
+                        <li>D. bidang pertanian</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>30. Saka Kencana artinya...</strong>
+                    <ol class="options">
+                        <li>A. bidang pertanian</li>
+                        <li>B. bidang kependudukan</li>
+                        <li>C. bidang ke udaraan</li>
+                        <li>D. bidang kepolisian</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">Soal diimpor dari dokumen PUPK</div>
+    </div>
+
+    <div class="slide">
+        <h2>📝 SLIDE 4 (Soal 31 - 40)</h2>
+        <div class="grid-container">
+            <div class="column">
+                <div class="question">
+                    <strong>31. Saka Taruna Bumi artinya...</strong>
+                    <ol class="options">
+                        <li>A. bidang kependudukan</li>
+                        <li>B. bidang pertanian</li>
+                        <li>C. bidang ke udaraan</li>
+                        <li>D. bidang kehutanan</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>32. Saka Wira Kartika artinya...</strong>
+                    <ol class="options">
+                        <li>A. bidang bela negara</li>
+                        <li>B. bidang pertanian</li>
+                        <li>C. bidang ke udaraan</li>
+                        <li>D. bidang kepolisian</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>33. Apa saja bentuk dari TKK (berdasarkan tingkatan Purwa, Madya, Utama)...</strong>
+                    <ol class="options">
+                        <li>A. lingkaran, persegi panjang, segi lima</li>
+                        <li>B. lingkaran, persegi, segi lima</li>
+                        <li>C. persegi, lingkaran, segi lima</li>
+                        <li>D. Purwa, madya, utama</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>34. Berikut merupakan TKK wajib, kecuali...</strong>
+                    <ol class="options">
+                        <li>A. berkemah</li>
+                        <li>B. berkebun (Juru Kebun)</li>
+                        <li>C. penabung</li>
+                        <li>D. semua jawaban benar</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>35. Apa pertemuan Pramuka golongan siaga...</strong>
+                    <ol class="options">
+                        <li>A. pesta siaga dan jambore</li>
+                        <li>B. wirakarya dan LT</li>
+                        <li>C. musppanitera dan perpanitera</li>
+                        <li>D. pesta siaga</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="column">
+                <div class="question">
+                    <strong>36. Arti dari kepemimpinan yaitu...</strong>
+                    <ol class="options">
+                        <li>A. kepemimpinan seseorang untuk mempengaruhi serta menggiatkan orang lain bekerja sama dalam usaha mencapai tujuan</li>
+                        <li>B. kemampuan seseorang untuk mempengaruhi serta menggiatkan orang lain bekerja sama dalam usaha mencapai tujuan</li>
+                        <li>C. kemampuan seseorang untuk mempengaruhi sebagian orang menggiatkan orang lain bekerja sama dalam usaha mencapai</li>
+                        <li>D. kemampuan seseorang dalam mengajak orang lain</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>37. Arti dari kepemimpinan otoriter...</strong>
+                    <ol class="options">
+                        <li>A. seorang pemimpin yang berani dalam mengambil keputusan sendiri</li>
+                        <li>B. seorang pemimpin yang mengambil keputusan secara bersama</li>
+                        <li>C. seorang pemimpin sebagai orang yang berkuasa penuh atas segala hal yang terjadi di dalam kelompok</li>
+                        <li>D. seorang pemimpin yang selalu mengandalkan orang lain</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>38. Jambore Dunia pertama berada di mana...</strong>
+                    <ol class="options">
+                        <li>A. Olimpia London Inggris</li>
+                        <li>B. olympic London Inggris</li>
+                        <li>C. Denmark</li>
+                        <li>D. arrow Park Inggris</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>39. Pada tahun berapa Jambore Dunia ke-3 dilaksanakan...</strong>
+                    <ol class="options">
+                        <li>A. 1933</li>
+                        <li>B. 1920</li>
+                        <li>C. 1929</li>
+                        <li>D. 1924</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>40. Di manakah Jambore Dunia ke-9 dilaksanakan...</strong>
+                    <ol class="options">
+                        <li>A. marathon Yunani</li>
+                        <li>B. makiling Filipina</li>
+                        <li>C. Sutton Park</li>
+                        <li>D. Denmark</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">Soal diimpor dari dokumen PUPK</div>
+    </div>
+
+    <div class="slide">
+        <h2>📝 SLIDE 5 (Soal 41 - 50)</h2>
+        <div class="grid-container">
+            <div class="column">
+                <div class="question">
+                    <strong>41. Pada 1939 sampai 1947 tidak ada penyelenggaraan jambore disebabkan karena terjadinya Perang Dunia ke...</strong>
+                    <ol class="options">
+                        <li>A. 1</li>
+                        <li>B. 2</li>
+                        <li>C. 3</li>
+                        <li>D. 4</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>42. Jambore ke 15 dibatalkan karena...</strong>
+                    <ol class="options">
+                        <li>A. perang dunia ke-2</li>
+                        <li>B. perang dunia ke-1</li>
+                        <li>C. Baden Powell sedang sakit</li>
+                        <li>D. revolusi Iran</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>43. Di mana Jambore Nasional ke-6 dilaksanakan...</strong>
+                    <ol class="options">
+                        <li>A. Baturaden Banyumas Jawa Tengah</li>
+                        <li>B. Jatinangor Sumedang Jawa Barat</li>
+                        <li>C. teluk belam Sumatera Selatan</li>
+                        <li>D. Cibubur DKI Jakarta</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>44. Arti dari Eagle Scout (Pramuka Garuda)...</strong>
+                    <ol class="options">
+                        <li>A. Dwi Satya</li>
+                        <li>B. Pramuka Garuda</li>
+                        <li>C. pimpinan Barung</li>
+                        <li>D. penggalang putri</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>45. Arti dari Girl Guide...</strong>
+                    <ol class="options">
+                        <li>A. penggalang putri</li>
+                        <li>B. penggalang putra</li>
+                        <li>C. penegak Putri</li>
+                        <li>D. siaga Putri</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="column">
+                <div class="question">
+                    <strong>46. Kapan Hari Kebangkitan Nasional (yang menjadi kiasan dasar Siaga)...</strong>
+                    <ol class="options">
+                        <li>A. 20 Mei 1908</li>
+                        <li>B. 20 Mei 1909</li>
+                        <li>C. 21 mei 1908</li>
+                        <li>D. 20 Mei 1909</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>47. Di mana Jambore Dunia ke-7 dilaksanakan...</strong>
+                    <ol class="options">
+                        <li>A. muison Prancis</li>
+                        <li>B. Salz Kamergut Austria</li>
+                        <li>C. Denmark</li>
+                        <li>D. Belanda</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>48. Pada tahun berapa Jambore Dunia ke-23 dilaksanakan...</strong>
+                    <ol class="options">
+                        <li>A. 2012</li>
+                        <li>B. 2015</li>
+                        <li>C. 2014</li>
+                        <li>D. 2017</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>49. Di mana Jambore Dunia ke-23 dilaksanakan...</strong>
+                    <ol class="options">
+                        <li>A. Inggris</li>
+                        <li>B. Jerman</li>
+                        <li>C. Paris</li>
+                        <li>D. Jepang</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>50. Di mana Jambore Dunia ke-13 dilaksanakan...</strong>
+                    <ol class="options">
+                        <li>A. Inggris</li>
+                        <li>B. Jerman</li>
+                        <li>C. Paris</li>
+                        <li>D. Jepang</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">Soal diimpor dari dokumen PUPK</div>
+    </div>
+
+    <div class="slide">
+        <h2>📝 SLIDE 6 (Soal 51 - 60)</h2>
+        <div class="grid-container">
+            <div class="column">
+                <div class="question">
+                    <strong>51. Bantara dan Laksana merupakan tingkatan dari golongan...</strong>
+                    <ol class="options">
+                        <li>A. pandega</li>
+                        <li>B. penggalang</li>
+                        <li>C. penegak</li>
+                        <li>D. siaga</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>52. Di mana Jambore Nasional ke-9 dilaksanakan...</strong>
+                    <ol class="options">
+                        <li>A. Jawa Tengah</li>
+                        <li>B. Jawa Barat</li>
+                        <li>C. Sumatera Selatan</li>
+                        <li>D. Sumatera Barat</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>53. Kerajaan bercorak Hindu di nusantara yang memiliki bukti sejarah tertua berupa prasasti...</strong>
+                    <ol class="options">
+                        <li>A. yupi</li>
+                        <li>B. nisan</li>
+                        <li>C. Nissin</li>
+                        <li>D. yupa</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>54. Kerajaan bercorak Hindu di nusantara yang memiliki bukti sejarah tertua merupakan pengertian dari kerajaan...</strong>
+                    <ol class="options">
+                        <li>A. samudra pasai</li>
+                        <li>B. Majapahit</li>
+                        <li>C. Demak</li>
+                        <li>D. Kutai</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>55. Kesultanan Pasai dikenal juga dengan...</strong>
+                    <ol class="options">
+                        <li>A. Brunei Darussalam</li>
+                        <li>B. samudera Darussalam</li>
+                        <li>C. gajah Mada</li>
+                        <li>D. Sriwijaya</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="column">
+                <div class="question">
+                    <strong>56. Maharaja Aswawarman merupakan raja dari kerajaan...</strong>
+                    <ol class="options">
+                        <li>A. Kerajaan Kutai</li>
+                        <li>B. samudra pasai</li>
+                        <li>C. Kerajaan Banten</li>
+                        <li>D. Kerajaan Majapahit</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>57. Kerajaan Kutai terletak di...</strong>
+                    <ol class="options">
+                        <li>A. muara kamin Kalimantan Barat</li>
+                        <li>B. muara bunga Kalimantan Timur</li>
+                        <li>C. muara Kaman Kalimantan Timur</li>
+                        <li>D. muara Kaman Kalimantan Tengah</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>58. Kerajaan Kutai berdiri sekitar abad ke-...</strong>
+                    <ol class="options">
+                        <li>A. 1 sampai 5</li>
+                        <li>B. 1 sampai 4</li>
+                        <li>C. 1 sampai 3</li>
+                        <li>D. 1 sampai 10</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>59. Siapa yang mendirikan Kerajaan Samudra Pasai...</strong>
+                    <ol class="options">
+                        <li>A. Sultan Zainal Abidin</li>
+                        <li>B. Sultan Maulana Hasanuddin</li>
+                        <li>C. Malik Al Salih</li>
+                        <li>D. imam Bonjol</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>60. Kerajaan Islam yang terletak di pesisir utara Sumatra adalah kerajaan...</strong>
+                    <ol class="options">
+                        <li>A. Kerajaan Sriwijaya</li>
+                        <li>B. samudra pasai</li>
+                        <li>C. Aceh Darussalam</li>
+                        <li>D. Kutai</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">Soal diimpor dari dokumen PUPK</div>
+    </div>
+
+    <div class="slide">
+        <h2>📝 SLIDE 7 (Soal 61 - 70)</h2>
+        <div class="grid-container">
+            <div class="column">
+                <div class="question">
+                    <strong>61. Pada masa siapa Kerajaan Samudra Pasai diperkirakan mencapai masa kejayaannya...</strong>
+                    <ol class="options">
+                        <li>A. Malik Al Saleh</li>
+                        <li>B. Sultan Hasanuddin</li>
+                        <li>C. WR Supratman</li>
+                        <li>D. Sultan Zainal Abidin II</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>62. Sebuah kerajaan Islam yang pernah berdiri di provinsi Banten merupakan kerajaan...</strong>
+                    <ol class="options">
+                        <li>A. Demak</li>
+                        <li>B. Kutai</li>
+                        <li>C. Sriwijaya</li>
+                        <li>D. Banten</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>63. Kerajaan Banten berdiri pada tahun (berawal sekitar)...</strong>
+                    <ol class="options">
+                        <li>A. 1562</li>
+                        <li>B. 1526</li>
+                        <li>C. 1566</li>
+                        <li>D. 1522</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>64. Kerajaan Samudra Pasai berdiri pada tahun...</strong>
+                    <ol class="options">
+                        <li>A. 1627</li>
+                        <li>B. 1276</li>
+                        <li>C. 1672</li>
+                        <li>D. 1267</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>65. Sultan Zainal Abidin II merupakan Sultan Samudra Pasai yang ke-...</strong>
+                    <ol class="options">
+                        <li>A. 2</li>
+                        <li>B. 3</li>
+                        <li>C. 5</li>
+                        <li>D. 7</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="column">
+                <div class="question">
+                    <strong>66. Siapa pendiri Kesultanan Banten...</strong>
+                    <ol class="options">
+                        <li>A. Malik Al Saleh</li>
+                        <li>B. Maulana Hasanudin</li>
+                        <li>C. Maulana Yusuf</li>
+                        <li>D. Sultan Zainal abidi</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>67. Nama lain dari Maulana Yusuf adalah...</strong>
+                    <ol class="options">
+                        <li>A. pangeran paseraian</li>
+                        <li>B. pangeran Sabakingkin</li>
+                        <li>C. pangeran pasai</li>
+                        <li>D. pangeran tarumanegara</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>68. Siapa anak Maulana Hasanudin yang menggantikannya...</strong>
+                    <ol class="options">
+                        <li>A. Malik Al Saleh</li>
+                        <li>B. Maharaja tunggawarman</li>
+                        <li>C. Maulana Yusuf</li>
+                        <li>D. pangeran sabangkin</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>69. Maulana Hasanudin berkuasa di Banten dari tahun...</strong>
+                    <ol class="options">
+                        <li>A. 1570 sampai 1585</li>
+                        <li>B. 15 25 sampai 1570</li>
+                        <li>C. 1552 sampai 1570</li>
+                        <li>D. 1553 sampai 1570</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>70. Pangeran Pasarean (Maulana Yusuf) berkuasa di Banten selama berapa tahun (1570-1585)...</strong>
+                    <ol class="options">
+                        <li>A. 10 tahun</li>
+                        <li>B. 12 tahun</li>
+                        <li>C. 14 tahun</li>
+                        <li>D. 15 tahun</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">Soal diimpor dari dokumen PUPK</div>
+    </div>
+
+    <div class="slide">
+        <h2>📝 SLIDE 8 (Soal 71 - 80)</h2>
+        <div class="grid-container">
+            <div class="column">
+                <div class="question">
+                    <strong>71. Makam raja Mataram berada di...</strong>
+                    <ol class="options">
+                        <li>A. Mataram</li>
+                        <li>B. Imogiri</li>
+                        <li>C. Demak</li>
+                        <li>D. Banten</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>72. Makam Sunan Giri berada di...</strong>
+                    <ol class="options">
+                        <li>A. Demak</li>
+                        <li>B. Surabaya</li>
+                        <li>C. Gresik</li>
+                        <li>D. Imogiri</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>73. Makam Sunan Ampel berada di...</strong>
+                    <ol class="options">
+                        <li>A. Demak</li>
+                        <li>B. Imogiri</li>
+                        <li>C. Mataram</li>
+                        <li>D. Surabaya</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>74. Benteng Inang Bale berada di...</strong>
+                    <ol class="options">
+                        <li>A. Aceh</li>
+                        <li>B. Banten</li>
+                        <li>C. Bali</li>
+                        <li>D. Maluku</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>75. Benteng Bonjol berada di...</strong>
+                    <ol class="options">
+                        <li>A. Sumatera Timur</li>
+                        <li>B. Sumatera Barat</li>
+                        <li>C. Sumatera Selatan</li>
+                        <li>D. Sumatera Utara</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="column">
+                <div class="question">
+                    <strong>76. Benteng Jagaraga berada di...</strong>
+                    <ol class="options">
+                        <li>A. Aceh</li>
+                        <li>B. Banten</li>
+                        <li>C. Bali</li>
+                        <li>D. Maluku</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>77. Benteng Duurstede berada di...</strong>
+                    <ol class="options">
+                        <li>A. Aceh</li>
+                        <li>B. Banten</li>
+                        <li>C. Bali</li>
+                        <li>D. Maluku</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>78. Benteng Surasan berada di...</strong>
+                    <ol class="options">
+                        <li>A. Aceh</li>
+                        <li>B. Banten</li>
+                        <li>C. Bali</li>
+                        <li>D. Maluku</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>79. IJF merupakan organisasi dari olahraga...</strong>
+                    <ol class="options">
+                        <li>A. berkuda</li>
+                        <li>B. voli</li>
+                        <li>C. judo</li>
+                        <li>D. basket</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>80. IHF merupakan organisasi dari olahraga...</strong>
+                    <ol class="options">
+                        <li>A. tenis meja</li>
+                        <li>B. bola tangan</li>
+                        <li>C. basket</li>
+                        <li>D. judo</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">Soal diimpor dari dokumen PUPK</div>
+    </div>
+
+    <div class="slide">
+        <h2>📝 SLIDE 9 (Soal 81 - 90)</h2>
+        <div class="grid-container">
+            <div class="column">
+                <div class="question">
+                    <strong>81. FOTA merupakan organisasi dari olahraga...</strong>
+                    <ol class="options">
+                        <li>A. aerobik</li>
+                        <li>B. mobil formula (Formula One Team's Association)</li>
+                        <li>C. bersepeda</li>
+                        <li>D. judo</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>82. Pada umur berapa Ir. Soekarno meninggal (Lahir 1901, Wafat 1970)...</strong>
+                    <ol class="options">
+                        <li>A. 70 tahun</li>
+                        <li>B. 69 tahun</li>
+                        <li>C. 68 tahun</li>
+                        <li>D. 3 tahun</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>83. Kapan Prabowo Subianto lahir...</strong>
+                    <ol class="options">
+                        <li>A. 17 Oktober 1952</li>
+                        <li>B. 17 Oktober 1951</li>
+                        <li>C. 18 Oktober 1952</li>
+                        <li>D. 18 Oktober 1951</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>84. Kapan SBY lahir...</strong>
+                    <ol class="options">
+                        <li>A. 9 Juli 1949</li>
+                        <li>B. 9 September 1949</li>
+                        <li>C. 9 Oktober 1949</li>
+                        <li>D. 19 Desember 1949</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>85. Di mana Prabowo Subianto lahir...</strong>
+                    <ol class="options">
+                        <li>A. Surakarta</li>
+                        <li>B. Purwokerto</li>
+                        <li>C. Jakarta</li>
+                        <li>D. Tangerang</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="column">
+                <div class="question">
+                    <strong>86. Di mana Soeharto lahir...</strong>
+                    <ol class="options">
+                        <li>A. Jakarta</li>
+                        <li>B. Jogjakarta</li>
+                        <li>C. Purwokerto</li>
+                        <li>D. Purworejo</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>87. Berapa tahun Gus Dur menjadi presiden (1999-2001)...</strong>
+                    <ol class="options">
+                        <li>A. 2 tahun</li>
+                        <li>B. 3 tahun</li>
+                        <li>C. 4 tahun</li>
+                        <li>D. 5 tahun</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>88. Pada tahun 2012 Jokowi pernah menjabat sebagai gubernur provinsi...</strong>
+                    <ol class="options">
+                        <li>A. Jawa Tengah</li>
+                        <li>B. Jogjakarta</li>
+                        <li>C. Bali</li>
+                        <li>D. DKI Jakarta</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>89. Megawati merupakan putri dari presiden ke-...</strong>
+                    <ol class="options">
+                        <li>A. 2</li>
+                        <li>B. 3</li>
+                        <li>C. 4</li>
+                        <li>D. 1</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>90. Di mana BJ Habibie lahir...</strong>
+                    <ol class="options">
+                        <li>A. Sulawesi Utara</li>
+                        <li>B. Sulawesi Selatan</li>
+                        <li>C. Jawa Tengah</li>
+                        <li>D. Sepatan</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">Soal diimpor dari dokumen PUPK</div>
+    </div>
+
+    <div class="slide">
+        <h2>📝 SLIDE 10 (Soal 91 - 100)</h2>
+        <div class="grid-container">
+            <div class="column">
+                <div class="question">
+                    <strong>91. Kapan BJ Habibie lahir...</strong>
+                    <ol class="options">
+                        <li>A. 25 Juli 1936</li>
+                        <li>B. 25 Juli 1937</li>
+                        <li>C. 25 Juli 1938</li>
+                        <li>D. 25 Juni 1936</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>92. Pada masa kecilnya ia telah menunjukkan kecerdasan dan semangat tinggi pada ilmu pengetahuan dan teknologi khususnya fisika, berikut merupakan diri dari seorang...</strong>
+                    <ol class="options">
+                        <li>A. Ir Soekarno</li>
+                        <li>B. Soeharto</li>
+                        <li>C. BJ Habibie</li>
+                        <li>D. Abdurrahman Wahid</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>93. Siapa yang menjadi presiden setelah MPR mengadakan sidang istimewa MPR pada tahun 2001...</strong>
+                    <ol class="options">
+                        <li>A. Abdurrahman Wahid</li>
+                        <li>B. Megawati Soekarnoputri</li>
+                        <li>C. Susilo Bambang Yudhoyono</li>
+                        <li>D. Ir Soekarno</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>94. Presiden ke berapa yang memiliki sebutan the smiling general...</strong>
+                    <ol class="options">
+                        <li>A. 1</li>
+                        <li>B. 2</li>
+                        <li>C. 3</li>
+                        <li>D. 4</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>95. Kapan Gus Dur meninggal...</strong>
+                    <ol class="options">
+                        <li>A. 3 Desember 2008</li>
+                        <li>B. 3 Desember 2009</li>
+                        <li>C. 3 Desember 2010</li>
+                        <li>D. 4 Desember 2010</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="column">
+                <div class="question">
+                    <strong>96. Siapa presiden ke-4...</strong>
+                    <ol class="options">
+                        <li>A. BJ Habibie</li>
+                        <li>B. Abdurrahman Wahid</li>
+                        <li>C. Megawati Soekarnoputri</li>
+                        <li>D. Susilo Bambang Yudhoyono</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>97. Siapa presiden ketiga...</strong>
+                    <ol class="options">
+                        <li>A. BJ Habibie</li>
+                        <li>B. Abdurrahman Wahid</li>
+                        <li>C. Megawati Soekarnoputri</li>
+                        <li>D. Susilo Bambang Yudhoyono</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>98. Siapa presiden ke-5...</strong>
+                    <ol class="options">
+                        <li>A. BJ Habibie</li>
+                        <li>B. Abdurrahman Wahid</li>
+                        <li>C. Susilo Bambang Yudhoyono</li>
+                        <li>D. Megawati Soekarnoputri</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>99. Siapa presiden ke-6...</strong>
+                    <ol class="options">
+                        <li>A. BJ Habibie</li>
+                        <li>B. Abdurrahman Wahid</li>
+                        <li>C. Susilo Bambang Yudhoyono</li>
+                        <li>D. Megawati Soekarnoputri</li>
+                    </ol>
+                </div>
+                <div class="question">
+                    <strong>100. Presiden yang pertama kali menyelesaikan masa kepresidenan selama 5 tahun dan berhasil terpilih kembali untuk periode kedua adalah...</strong>
+                    <ol class="options">
+                        <li>A. Megawati Soekarnoputri</li>
+                        <li>B. Susilo Bambang Yudhoyono</li>
+                        <li>C. Joko Widodo</li>
+                        <li>D. Abdurrahman Wahid</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+        <div class="slide-footer">Soal diimpor dari dokumen PUPK</div>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="foot">
+      Gunakan tombol <b>Jeda/Putar</b> untuk kontrol otomatis. Tekan <kbd>←</kbd>/<kbd>→</kbd> untuk pindah slide. <span id="footHint"></span>
+    </div>
+  </footer>
+
+  <script>
+    // ====== Slideshow logic ======
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let current = 0;
+    let duration = 120; // detik
+    let startTs = null;
+    let rafId = null;
+    let playing = true;
+    let loop = true;
+
+    const progressEl = document.getElementById('progress');
+    const countdownEl = document.getElementById('countdown');
+    const statusText = document.getElementById('statusText');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const slideSelect = document.getElementById('slideSelect');
+    const durationInput = document.getElementById('durationInput');
+    const resetTimerBtn = document.getElementById('resetTimerBtn');
+    const loopToggle = document.getElementById('loopToggle');
+
+    // Populate slide selector
+    slides.forEach((_, i) => {
+      const opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = `Slide ${i+1}`;
+      slideSelect.appendChild(opt);
+    });
+
+    function showSlide(index, {resetTimer=true} = {}){
+      if(index < 0) index = 0;
+      if(index >= slides.length) index = slides.length - 1;
+      slides.forEach((el,i)=> el.classList.toggle('active', i===index));
+      current = index;
+      statusText.textContent = `Slide ${index+1}/${slides.length}`;
+      slideSelect.value = String(index);
+      if(resetTimer){
+        startTs = performance.now();
+      }
+      updateButtons();
+    }
+
+    function updateButtons(){
+      prevBtn.disabled = (current===0 && !loop);
+      nextBtn.disabled = (current===slides.length-1 && !loop);
+      playPauseBtn.textContent = playing ? '⏸ Jeda' : '▶️ Putar';
+    }
+
+    function formatTime(sec){
+      sec = Math.max(0, Math.ceil(sec));
+      const m = String(Math.floor(sec/60)).padStart(2,'0');
+      const s = String(sec%60).padStart(2,'0');
+      return `${m}:${s}`;
+    }
+
+    function tick(now){
+      if(!startTs) startTs = now;
+      const elapsed = (now - startTs)/1000;
+      const remain = duration - elapsed;
+      const pct = Math.min(100, Math.max(0, (elapsed/duration)*100));
+      progressEl.style.width = pct + '%';
+      countdownEl.textContent = formatTime(remain);
+
+      if(playing){
+        if(remain <= 0){
+          // advance
+          let nextIndex = current + 1;
+          if(nextIndex >= slides.length){
+            if(loop){ nextIndex = 0; }
+            else { playing = false; updateButtons(); cancelAnimationFrame(rafId); return; }
+          }
+          showSlide(nextIndex, {resetTimer:true});
+        }
+        rafId = requestAnimationFrame(tick);
+      }
+    }
+
+    // Controls
+    prevBtn.addEventListener('click', ()=>{
+      const prevIndex = current-1 < 0 ? (loop? slides.length-1 : 0) : current-1;
+      showSlide(prevIndex);
+    });
+    nextBtn.addEventListener('click', ()=>{
+      const nextIndex = current+1 >= slides.length ? (loop? 0 : slides.length-1) : current+1;
+      showSlide(nextIndex);
+    });
+    playPauseBtn.addEventListener('click', ()=>{
+      playing = !playing;
+      updateButtons();
+      if(playing){ startTs = performance.now(); tick(startTs); }
+      else { cancelAnimationFrame(rafId); }
+    });
+    slideSelect.addEventListener('change', (e)=>{
+      showSlide(parseInt(e.target.value,10));
+    });
+    durationInput.addEventListener('input', ()=>{
+      const v = Math.max(10, parseInt(durationInput.value||'120',10));
+      duration = v;
+      startTs = performance.now();
+    });
+    resetTimerBtn.addEventListener('click', ()=>{ startTs = performance.now(); });
+    loopToggle.addEventListener('change', ()=>{ loop = loopToggle.checked; updateButtons(); });
+
+    // Keyboard shortcuts
+    window.addEventListener('keydown', (e)=>{
+      if(e.key === 'ArrowRight') { nextBtn.click(); }
+      if(e.key === 'ArrowLeft')  { prevBtn.click(); }
+      if(e.key === ' ') { e.preventDefault(); playPauseBtn.click(); }
+    });
+
+    // Init
+    showSlide(0);
+    startTs = performance.now();
+    tick(startTs);
+  </script>
+</body>
+</html>
